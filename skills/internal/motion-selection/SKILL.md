@@ -63,9 +63,9 @@ Start at 0. Move up **only** through a gate you can write down.
 
 - **WAAPI** — values unknown at author time, or the animation must be interrupted and re-targeted with correct velocity. Baseline widely available.
 - **View Transitions** — morphing between two DOM states or route changes. Same-document is Baseline (newly, 2025-10-14). **Cross-document is not Baseline — no Firefox.** Either is progressive enhancement only: the non-supporting path must still change state correctly.
-- **CSS scroll-driven** — scroll progress indicators, reveal-on-enter. **Baseline limited: Chrome 115, Safari 26, no Firefox as of 2026-07-26.**
+- **CSS scroll-driven** — scroll progress indicators, reveal-on-enter. **Baseline newly available since 2026-10-27: Chrome/Edge 115, Safari 26, Firefox 159.**
 
-  > **Conditional-use rule.** Scroll-driven CSS may not be the *sole* implementation of a scroll effect when Firefox is in scope. Either the spec explicitly accepts the degraded static state, or the work escalates to GSAP ScrollTrigger. Re-check support before relying on this rule; it is expected to relax.
+  > **Progressive-enhancement rule.** Prefer native CSS for simple scroll-linked effects when the target browser versions support the required behavior. Keep a readable static fallback and verify the actual interaction across target browsers; feature detection is not behavioral proof. Escalate only when a required effect cannot be delivered by a lower tier, not merely because Firefox is in scope.
 
 ### The escalation gates
 

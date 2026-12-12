@@ -110,7 +110,7 @@ if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce
 
 ## Tier 2c — CSS scroll-driven animations
 
-**Baseline limited: Chrome 115, Safari 26, no Firefox as of 2026-07-26.**
+**Baseline newly available since 2026-10-27: Chrome/Edge 115, Safari 26, Firefox 159.**
 
 ```css
 @media (prefers-reduced-motion: no-preference) {
@@ -121,9 +121,9 @@ if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce
 }
 ```
 
-**Conditional-use rule (from `motion-selection`):** this may not be the sole implementation of a scroll effect when Firefox is in scope. Either the spec explicitly accepts the degraded static state, or the work escalates to GSAP ScrollTrigger. The `@supports` guard above is what makes the degraded state safe — without it, a non-supporting browser can be left holding the animation's start state, showing nothing.
+**Progressive-enhancement rule (from `motion-selection`):** Prefer native CSS for simple scroll-linked effects. Keep essential content visible by default, guard enhancement with `@supports` and reduced-motion media queries, and verify actual behavior on target browser versions. Independently scroll nested containers to confirm timeline resolution; a recognized property does not guarantee correct behavior.
 
-- Runs off the main thread, so it outperforms scroll-listener implementations.
+- Eligible for browser-optimized execution; compositor use and performance depend on animated properties, browser and device. Measure rather than assume superiority.
 - No scroll listeners means nothing to clean up.
 - Elements must have a stable size for `view()` ranges to behave predictably.
 
