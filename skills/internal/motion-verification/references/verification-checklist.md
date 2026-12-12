@@ -74,7 +74,8 @@ Load with a throttled network so hydration is observably slow.
 
 ### `FALL-1` — The non-supporting path still works · **B**
 For View Transitions and scroll-driven CSS: run in a browser lacking the feature, or disable it.
-**Pass:** the state change still happens; the static state is readable.
+Also run the enhanced path on target browser engines and versions, including interrupted view transitions and nested scroll timelines where applicable. Record feature detection separately from observed behavior; a preview build is not evidence for stable Safari.
+**Pass:** the state change still happens; the static state is readable; supported target browsers complete the intended interaction without frozen or hidden content.
 **Fail:** the DOM update is skipped, or elements are stranded at the animation's start state.
 
 ---
@@ -139,17 +140,17 @@ On touch, drag along and across the drag axis.
 ## Scroll
 
 ### `SCR-1` — Scroll motion is interruptible · **M**
-Scroll fast, reverse, stop abruptly.
+Scroll fast, reverse, stop abruptly. For nested scroll containers, scroll each independently with pointer/touch and keyboard; confirm only the intended timeline controls the effect. Repeat on applicable target engines and with reduced motion.
 **Pass:** the effect tracks scroll position without lag or overshoot.
 **Fail:** it continues after scrolling stops, or fights the input.
 
 ### `SCR-2` — Scroll motion does not cause layout shift · **B**
-Watch elements below the effect while scrolling through it.
+Watch elements below the effect while scrolling through it, including nested scrollers and resized viewports when applicable.
 **Pass:** nothing below jumps.
 **Fail:** revealed content pushes content while the user is reading.
 
 ### `SCR-3` — Pinned sections release correctly · **B**
-*(mandatory for GSAP ScrollTrigger pin/scrub)* Scroll through the pinned section forward and back; resize mid-pin; navigate away and back; repeat at all three viewports.
+*(mandatory for GSAP ScrollTrigger pin/scrub; not applicable if no pinning is used)* Scroll through the pinned section forward and back; resize mid-pin; navigate away and back; repeat at all three viewports.
 **Pass:** the section pins and releases at the right offsets, and no pin spacer is left behind.
 **Fail:** the section stays stuck, overlaps the next, or leaves a gap after resize or navigation. *The single most common GSAP defect in production, and worst on iOS Safari.*
 
@@ -212,7 +213,7 @@ Idle the page after the effect completes; observe CPU in a trace.
 ## Performance
 
 ### `PERF-1` — Frame rate holds under throttling · **B**
-4× CPU throttling, capture a trace across the effect window.
+4× CPU throttling where supported, capture a trace across the effect window. Record browser/device and any unavailable instrumentation; do not imply Chromium CDP throttling covers other engines.
 **Pass:** meets the surface's frame floor; no long tasks over 50ms caused by the effect.
 **Fail:** dropped frames, or layout/paint work inside the effect window when the spec claims `compositor_only: true`.
 **Playwright:** CDP `Emulation.setCPUThrottlingRate`, `{ rate: 4 }`
