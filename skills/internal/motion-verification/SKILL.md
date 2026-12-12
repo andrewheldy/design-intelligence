@@ -70,7 +70,11 @@ Trigger rapidly and repeatedly (ten times in quick succession). Interrupt mid-fl
 
 Navigate away and back, five times. Unmount and remount the component. Then check for accumulation: growing animation counts, orphaned ScrollTriggers, listeners that were never removed. A single pass proves nothing here; repetition is the test.
 
-### 7. Report
+### 7. Target-browser behavior pass
+
+For native scroll-driven animations and View Transitions, execute the applicable checklist in the target Chromium, Firefox and WebKit/Safari versions. Record actual versions and distinguish Playwright WebKit from shipping Safari. Feature detection, compatibility tables and preview releases establish availability only, not correct behavior. Exercise nested timelines, interruption, keyboard scrolling and static/reduced-motion fallbacks as applicable. Unavailable browser or device coverage is not verified.
+
+### 8. Report
 
 Use the format below. Include what passed — absence of findings must be distinguishable from absence of review.
 
