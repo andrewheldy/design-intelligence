@@ -2,6 +2,8 @@
 
 **Verified 2026-07-26** against `api.webstatus.dev`, the authoritative source for Baseline status. Re-verify before relying on any row marked *limited* — `AGENTS.md` rule 7 applies to this file as much as to a registry entry.
 
+Scroll-driven row re-verified 2026-12-11 against [Web Features Explorer](https://web-platform-dx.github.io/web-features-explorer/features/scroll-driven-animations/) and [Firefox 159 release notes](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/159). Other rows retain their earlier verification date.
+
 ## Baseline status
 
 | Feature | Baseline | Chrome | Safari | Firefox |
@@ -11,7 +13,7 @@
 | Web Animations API | widely | 84 (2020) | 13.1 | 75 |
 | View transitions (same-document) | **newly** — 2025-10-14 | 111 (2023-03-07) | 18 (2024-09-16) | 144 (2025-10-14) |
 | Cross-document view transitions | **limited** | 126 (2024-06-11) | 18.2 (2024-12-11) | **none** |
-| Scroll-driven animations | **limited** | 115 (2023-07-18) | 26 (2025-09-15) | **none** |
+| Scroll-driven animations | **newly** — 2026-10-27 | 115 (2023-07-18) | 26 (2025-09-15) | 159 (2026-10-27) |
 
 ## What the statuses mean
 
@@ -25,7 +27,7 @@
 
 **2. Same-document View Transitions are usable.** Baseline as of 2025-10-14. Still wrap in a capability check: the DOM update must happen whether or not the transition runs.
 
-**3. Scroll-driven CSS and cross-document View Transitions need Firefox fallbacks.** Both are missing from Firefox. This is the basis of the conditional-use rule in `motion-selection`: scroll-driven CSS may not be the sole implementation of a scroll effect when Firefox is in scope.
+**3. Scroll-driven CSS is newly available; retain progressive enhancement.** Firefox 159 supports it by default. Older target versions still need a readable static fallback. Cross-document View Transitions retain their separate limited-support policy pending re-verification. Feature recognition is not proof of correct behavior; run FALL-1 against actual target versions.
 
 Always pair with `@supports`:
 
@@ -42,4 +44,4 @@ curl -s https://api.webstatus.dev/v1/features/scroll-driven-animations   | pytho
 curl -s https://api.webstatus.dev/v1/features/cross-document-view-transitions | python3 -m json.tool | head -30
 ```
 
-Firefox support for scroll-driven animations is the single most likely change to relax current policy — there is an open developer-signals request with 56 upvotes. Check it each verification cycle and update `motion-selection`'s conditional-use rule if it lands.
+Re-check both features for the actual target browser matrix and record behavioral test results separately from Baseline status.
