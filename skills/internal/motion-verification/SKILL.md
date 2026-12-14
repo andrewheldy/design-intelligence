@@ -11,9 +11,9 @@ Output of this skill is evidence. "It looks right" is not evidence.
 
 ## Tooling, in order of preference
 
-1. **Playwright MCP** — an agent drives a live browser directly. Preferred: it can observe, retry, and reason about what it sees. This is an existing MCP; no new server is needed or permitted (see [`docs/MOTION_MCP_DECISION.md`](../../../docs/MOTION_MCP_DECISION.md)).
-2. **Playwright script** — run in the consumer project. Start from [`assets/verify-motion.template.ts`](assets/verify-motion.template.ts). The template lives here; the executable spec lives in the consumer repo, per `INTEGRATION_CONTRACT.md` §1.
-3. **Manual browser walk** — the fallback. **Explicitly weaker evidence.** If used, say so in the report and name what could not be checked.
+1. **Repeatable Playwright checks** — for measurable regressions, use the consumer-side [`assets/motion-checks.mjs`](assets/motion-checks.mjs) and [`assets/verify-motion.template.ts`](assets/verify-motion.template.ts). The reusable template lives here; the executable spec lives in the consumer repo, per `INTEGRATION_CONTRACT.md` §1. See the [coverage and setup guide](references/browser-tests.md); partial automation never means full verification.
+2. **Playwright MCP** — drive a live browser for bespoke scenarios and visual review. No new MCP server is needed or permitted (see [`docs/MOTION_MCP_DECISION.md`](../../../docs/MOTION_MCP_DECISION.md)).
+3. **Manual browser walk**, optionally assisted by Skydive on eligible macOS ChatGPT accounts — the fallback for observable criteria, and a complement to measurable checks. Skydive is experimental here; no callable test API was documented at launch. See the [session protocol](references/browser-tests.md#skydive-assisted-visual-review-experimental). **Explicitly weaker evidence** without instrumentation. Name what could not be checked.
 
 Never report unverified motion as verified. If nothing is available, the honest output is "not verified — here is what would need to run".
 
@@ -28,7 +28,7 @@ Run every check whose condition matches. The spec's `verification.required_check
 | Trigger is `route-change`, or the app is an SPA | `NAV-1` `NAV-2` `CLEAN-1` `CLEAN-2` |
 | Trigger is `hover` | `HOV-1` `HOV-2` |
 | Trigger is `click-or-tap` or `state-change` | `INT-1` `INT-2` |
-| Trigger is `scroll` | `SCR-1` `SCR-2` `SCR-3` |
+| Trigger is `scroll` | `SCR-1` `SCR-2`; `SCR-3` if pinning is used |
 | Trigger is `drag` | `DRAG-1` `DRAG-2` |
 | Engine is `gsap` **and** ScrollTrigger pin/scrub is used | `SCR-3` `CLEAN-2` (mandatory, not optional) |
 | Engine is `motion-react` | `CLEAN-1` `SSR-1` |
@@ -51,7 +51,7 @@ Walk the effect's trigger. Capture a performance trace across the effect window.
 ### 3. Reduced-motion pass
 
 ```js
-await context.emulateMedia({ reducedMotion: 'reduce' });
+await page.emulateMedia({ reducedMotion: 'reduce' });
 ```
 
 Re-run the same walk. **This pass has two acceptance criteria, and the second is the one people forget:**
@@ -118,4 +118,4 @@ It does not judge whether the motion is *good* — that is `motion-audit` plus `
 
 ## Output contract
 
-A verification report: tooling used · passes executed · every applicable check with pass/fail · findings table · viewports and preference states exercised · what could not be verified and why.
+A verification report: tooling used · passes executed · every applicable check with pass/fail/not-verified · findings table · viewports and preference states exercised · what could not be verified and why.
