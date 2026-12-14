@@ -12,7 +12,7 @@ Severity key: **B** = Blocker (does not ship) · **M** = Major · **m** = Minor.
 Emulate `prefers-reduced-motion: reduce`, trigger the effect.
 **Pass:** behaviour matches the spec's `reduced_motion.strategy`.
 **Fail:** the effect plays unchanged, or a *different* unspecified animation plays.
-**Playwright:** `await context.emulateMedia({ reducedMotion: 'reduce' })`
+**Playwright:** `await page.emulateMedia({ reducedMotion: 'reduce' })`
 
 ### `RM-2` — The end state is still reached · **B**
 Under reduce, complete the interaction.
